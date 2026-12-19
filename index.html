@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ọ̀ṣun — Where the River Remembers | Osun State, Nigeria</title>
+<meta name="description" content="A cinematic showcase of Osun State, Nigeria — Osogbo, Ile-Ife, Ede, Ilesa, Erin-Ijesha, universities, rivers and living Yoruba heritage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html{scroll-behavior:auto}body{font-family:Inter,sans-serif;background:#06110b;color:#f6efdd;overflow-x:hidden}
+::selection{background:#e9c46a;color:#102016}
+#loader{position:fixed;inset:0;z-index:99;background:#06110b;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader div{text-align:center}#loader b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(54px,10vw,110px)}
+#loader span{display:block;color:#e9c46a;letter-spacing:.35em;text-transform:uppercase;font-size:11px;margin-top:12px}
+.progress{position:fixed;top:0;left:0;height:3px;background:#e9c46a;z-index:80;width:0}
+nav{position:fixed;z-index:50;top:0;left:0;right:0;padding:22px 4vw;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
+nav b{font-family:Fraunces,serif;font-size:28px;font-weight:500}nav span{font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.hero{height:115svh;position:relative;overflow:hidden}
+.hero img{width:100%;height:118%;object-fit:cover;will-change:transform;filter:saturate(1.08) contrast(1.03)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 38%,rgba(3,14,8,.94) 92%)}
+.hero-copy{position:absolute;z-index:2;left:4vw;bottom:10vh;right:4vw}
+.eyebrow{color:#e9c46a;letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(72px,14vw,205px);line-height:.86;letter-spacing:-.03em;margin-top:18px}
+h1 em,h2 em{color:#e9c46a;font-weight:300}
+.hero-copy p{margin-top:26px;max-width:640px;font-size:clamp(16px,2vw,20px);line-height:1.65;color:#e9e1ca}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.chips span{border:1px solid #ffffff55;border-radius:999px;padding:9px 15px;font-size:12px;backdrop-filter:blur(8px);background:#0003}
+.marquee{overflow:hidden;border-block:1px solid #ffffff1f;padding:20px 0;white-space:nowrap;background:#08170f}
+.marquee div{display:inline-block;font-family:Fraunces,serif;font-size:clamp(28px,4vw,54px);animation:mar 28s linear infinite}
+.marquee i{color:#e9c46a;font-style:italic;padding:0 18px}@keyframes mar{to{transform:translateX(-50%)}}
+section{padding:130px 4vw}
+h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.025em;margin:18px 0 22px}
+.lead{color:#cdc3a6;line-height:1.75;max-width:680px;font-size:17px}
+.chapter{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;border-radius:34px;margin:0 2vw 28px}
+.chapter img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.chapter:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),transparent 65%),linear-gradient(transparent 45%,rgba(0,0,0,.82))}
+.chapter div{position:relative;z-index:2;padding:6vw;max-width:760px}
+.num{font-family:Fraunces,serif;color:#e9c46a;font-size:20px}
+.chapter h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(46px,7vw,96px);line-height:.95;margin:14px 0}
+.chapter p{color:#e6dec8;line-height:1.7;max-width:560px}
+.horizontal{overflow:hidden;padding-inline:0}.track{display:flex;gap:22px;padding:50px 4vw;width:max-content;will-change:transform}
+.city{width:min(72vw,560px);height:640px;position:relative;border-radius:30px;overflow:hidden;flex:none}
+.city img{width:100%;height:100%;object-fit:cover;transition:transform .9s}.city:hover img{transform:scale(1.07)}
+.city:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.88))}
+.city div{position:absolute;z-index:2;left:28px;right:28px;bottom:26px}
+.city span{color:#e9c46a;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.city h3{font-family:Fraunces,serif;font-weight:400;font-size:44px;margin:8px 0}.city p{color:#ddd4ba;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.card{background:#0b1d12;border:1px solid #ffffff18;border-radius:26px;overflow:hidden}
+.card img{width:100%;height:260px;object-fit:cover;display:block}
+.card div{padding:26px}.card span{color:#e9c46a;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.card h3{font-family:Fraunces,serif;font-weight:400;font-size:32px;margin:10px 0}.card p{color:#c9bfa3;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px;border-block:1px solid #ffffff20;padding:46px 0}
+.stats b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(42px,5vw,68px);color:#e9c46a;display:block}
+.stats span{color:#b8ae93;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.list{margin-top:50px;border-top:1px solid #ffffff20}
+.row{display:grid;grid-template-columns:70px 1fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid #ffffff20;align-items:baseline;transition:padding .35s,background .35s}
+.row:hover{padding-left:16px;background:#ffffff08}.row b{font-family:Fraunces,serif;font-weight:400;font-size:clamp(28px,4vw,48px)}
+.row span{color:#e9c46a}.row p{color:#c9bfa3;line-height:1.6}
+.final{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
+.final img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.final:after{content:"";position:absolute;inset:0;background:rgba(3,14,8,.62)}
+.final div{position:relative;z-index:2;padding:30px}
+.btn{display:inline-block;margin-top:30px;background:#e9c46a;color:#13220f;text-decoration:none;font-weight:700;padding:17px 32px;border-radius:999px}
+footer{padding:44px 4vw;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:#9d947b;font-size:13px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(50px)}
+@media(max-width:800px){.grid,.stats{grid-template-columns:1fr}.row{grid-template-columns:1fr}.city{height:520px}section{padding:90px 5vw}nav span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="loader"><div><b>Ọ̀ṣun</b><span>State of the Living Spring</span></div></div>
+<div class="progress" id="progress"></div>
+<nav><b>Ọ̀ṣun</b><span>Osun State · Nigeria · For everyone</span></nav>
+
+<header class="hero"><img id="heroImg" src="real/grove-sunset.jpg" alt="Osun River at sunset in the Sacred Grove, Osogbo">
+<div class="hero-copy"><div class="eyebrow reveal">Osun State · South-West Nigeria</div>
+<h1 class="reveal">Where the<br><em>river</em> remembers.</h1>
+<p class="reveal">From Osogbo's sacred forest to Ile-Ife's ancient stones, Ede's markets, Ilesa's hills and Erin-Ijesha's falling water — this is Osun, whole and alive.</p>
+<div class="chips reveal"><span>Osogbo</span><span>Ile-Ife</span><span>Ede</span><span>Ilesa</span><span>Erin-Ijesha</span><span>Iwo</span><span>Ikirun</span><span>Ejigbo</span></div>
+</div></header>
+
+<div class="marquee"><div>Ọ̀ṣun <i>·</i> Living Spring <i>·</i> Sacred Grove <i>·</i> Ile-Ife <i>·</i> Olumirin Falls <i>·</i> Ede <i>·</i> Ilesa <i>·</i> Ọ̀ṣun <i>·</i> Living Spring <i>·</i> Sacred Grove <i>·</i> Ile-Ife <i>·</i> Olumirin Falls <i>·</i> Ede <i>·</i> Ilesa <i>·</i></div></div>
+
+<section><div class="eyebrow reveal">Chapter one · The capital</div>
+<h2 class="reveal">Osogbo,<br><em>the sacred city.</em></h2>
+<p class="lead reveal">Home of the Osun-Osogbo Sacred Grove — 75 hectares of primary forest on the Osun River, protected by UNESCO, filled with shrines and monumental New Sacred Art. Every August, the world returns for the festival.</p></section>
+
+<article class="chapter"><img class="parallax" src="real/grove-01.jpg" alt="Aerial view of Osun River through Sacred Grove forest">
+<div><span class="num">01 — The Grove</span><h3>Forest older<br>than memory.</h3><p>The river bends through emerald canopy, past shrines to Ọ̀ṣun, goddess of water, fertility and love.</p></div></article>
+
+<article class="chapter"><img class="parallax" src="real/grove-entrance.jpg" alt="Entrance to Osun-Osogbo Sacred Grove">
+<div><span class="num">02 — The Gate</span><h3>Enter quietly.</h3><p>This is not a museum. It is a living place of worship — guides lead you along forest paths where art and spirit are one.</p></div></article>
+
+<section><div class="eyebrow reveal">Chapter two · The source</div>
+<h2 class="reveal">Ile-Ife,<br><em>where it began.</em></h2>
+<p class="lead reveal">The cradle of Yoruba civilisation. Opa Oranmiyan, Oduduwa, ancient bronze and terracotta — and Obafemi Awolowo University carrying the story forward.</p></section>
+
+<article class="chapter"><img class="parallax" src="real/opa.jpg" alt="Oranmiyan Temple gate, Ile-Ife">
+<div><span class="num">03 — Ile-Ife</span><h3>Stones that<br>still speak.</h3><p>At Oranmiyan Temple and across Ife, history is not behind glass. You walk through it.</p></div></article>
+
+<section class="horizontal" id="cities"><div style="padding:0 4vw"><div class="eyebrow reveal">Chapter three · The towns</div>
+<h2 class="reveal">Every town,<br><em>its own heartbeat.</em></h2><p class="lead reveal">Keep scrolling — Osun moves sideways.</p></div>
+<div class="track" id="track">
+<article class="city"><img src="real/ede-market.jpg" alt="Owode-Ede market"><div><span>Ede</span><h3>Market morning</h3><p>Owode-Ede in full colour — trade, food, fabric and a thousand greetings.</p></div></article>
+<article class="city"><img src="real/falls2.jpg" alt="Olumirin Waterfalls, Erin-Ijesha"><div><span>Erin-Ijesha</span><h3>Olumirin Falls</h3><p>Seven tiers of water falling through green hills near Ilesa.</p></div></article>
+<article class="city"><img src="real/erinmo-rock.jpg" alt="Ancient rock, Erinmo Ilesa"><div><span>Ilesa · Erinmo</span><h3>Ancient rock</h3><p>Stone, hill and horizon — Ijesaland rising.</p></div></article>
+<article class="city"><img src="real/ife-aerial.jpg" alt="Aerial view of Ile-Ife"><div><span>Ile-Ife</span><h3>The ancient city</h3><p>Rooftops and roads over a thousand years of Yoruba history.</p></div></article>
+<article class="city"><img src="real/oduduwa.jpg" alt="Statue of Oduduwa, Ile-Ife"><div><span>Ile-Ife</span><h3>Oduduwa</h3><p>The progenitor, watching over the source.</p></div></article>
+</div></section>
+
+<section><div class="eyebrow reveal">Chapter four · The minds</div>
+<h2 class="reveal">Universities<br><em>of the spring.</em></h2>
+<p class="lead reveal">Osun learns loudly — great universities across Osogbo, Ile-Ife, Ede and Iwo, raising the next generation.</p>
+<div class="grid">
+<article class="card reveal"><img src="real/oau.jpg" alt="Obafemi Awolowo University, Ile-Ife"><div><span>Ile-Ife</span><h3>Obafemi Awolowo University</h3><p>Great Ife — one of Nigeria's most storied campuses, wrapped in hills and art.</p></div></article>
+<article class="card reveal"><img src="real/redeemers-ede.jpg" alt="Redeemer's University, Ede"><div><span>Ede</span><h3>Redeemer's University</h3><p>A growing campus city on Ede soil.</p></div></article>
+<article class="card reveal"><img src="real/fountain.jpg" alt="Fountain University, Osogbo"><div><span>Osogbo</span><h3>Fountain University</h3><p>Learning in the capital, beside Osun State University (UNIOSUN).</p></div></article>
+</div>
+<div class="list">
+<div class="row reveal"><span>UNIOSUN</span><b>Osun State University</b><p>Osogbo and campuses across the state.</p></div>
+<div class="row reveal"><span>Iwo</span><b>Bowen University</b><p>Historic Iwo, a town of scholars and faith.</p></div>
+<div class="row reveal"><span>Ilesa</span><b>University of Ilesa</b><p>Ijesaland's own university rising.</p></div>
+<div class="row reveal"><span>Ejigbo</span><b>Westland University</b><p>New energy in Ejigbo.</p></div>
+</div>
+<div class="stats">
+<div class="reveal"><b data-count="30">0</b><span>Local governments</span></div>
+<div class="reveal"><b data-count="7">0</b><span>Waterfall tiers</span></div>
+<div class="reveal"><b data-count="75">0</b><span>Hectares of grove</span></div>
+<div class="reveal"><b data-count="1">0</b><span>UNESCO World Heritage</span></div>
+</div></section>
+
+<section><div class="eyebrow reveal">Chapter five · The water</div>
+<h2 class="reveal">Rivers run<br><em>through us.</em></h2>
+<p class="lead reveal">Osun River, Erinle, Owala Dam — water names this state, feeds its farms, powers its towns and carries its prayers. State of the Living Spring is not a slogan. It is geography.</p></section>
+
+<article class="chapter"><img class="parallax" src="real/falls.jpg" alt="Olumirin Waterfalls entrance, Erin-Ijesha">
+<div><span class="num">04 — Erin-Ijesha</span><h3>Follow the<br>falling water.</h3><p>Through the tourist garden gate, up seven levels, until the whole valley opens below you.</p></div></article>
+
+<div class="final"><img class="parallax" src="real/grove-sunset.jpg" alt="Osun River sunset">
+<div><div class="eyebrow reveal">For all users · For everyone</div>
+<h2 class="reveal">Osun is<br><em>calling you home.</em></h2>
+<p class="lead reveal" style="margin:auto">Share it. Visit it. Protect it.</p>
+<a class="btn reveal" href="#cities">Explore again ↑</a></div></div>
+
+<footer><span>Ọ̀ṣun — a showcase by Chevy, Osogbo.<br>Built for everyone who calls Osun home, and everyone yet to come.</span>
+<span>Real photography via Wikimedia Commons contributors.<br>Places shown: Osogbo · Ile-Ife · Ede · Ilesa · Erin-Ijesha · Erinmo.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
+if(!reduced && window.gsap){
+ gsap.registerPlugin(ScrollTrigger);
+ const lenis=new Lenis({duration:1.25,smoothWheel:true});
+ lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+ gsap.fromTo('#heroImg',{scale:1.18,yPercent:-4},{scale:1,yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ document.querySelector('.hero').addEventListener('mousemove',e=>{
+   const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;
+   gsap.to('.hero-copy',{x:x,y:y,duration:.8,ease:'power3.out'});
+ });
+ gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ gsap.utils.toArray('.parallax').forEach(img=>gsap.fromTo(img,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ gsap.utils.toArray('.chapter h3').forEach(h=>gsap.from(h,{y:90,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+ const track=document.getElementById('track');
+ gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth+80),ease:'none',scrollTrigger:{trigger:'#cities',start:'top top',end:()=>'+='+(track.scrollWidth-innerWidth),scrub:1,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('[data-count]').forEach(el=>{
+   const end=+el.dataset.count,obj={v:0};
+   gsap.to(obj,{v:end,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(obj.v)});
+ });
+ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>document.getElementById('progress').style.width=(s.progress*100)+'%'});
+}else{document.querySelectorAll('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+</script></body></html>

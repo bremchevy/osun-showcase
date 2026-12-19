@@ -62,9 +62,31 @@ footer{padding:44px 4vw;display:flex;justify-content:space-between;gap:30px;flex
 .reveal{opacity:0;transform:translateY(50px)}
 @media(max-width:800px){.grid,.stats{grid-template-columns:1fr}.row{grid-template-columns:1fr}.city{height:520px}section{padding:90px 5vw}nav span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+#fireflies{position:fixed;inset:0;z-index:30;pointer-events:none}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:29;background:radial-gradient(circle,#e9c46a33,transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+.dock{position:fixed;z-index:60;right:18px;bottom:18px;display:flex;gap:10px}
+.dock button{background:#0b1d12ee;color:#f6efdd;border:1px solid #e9c46a66;border-radius:999px;padding:13px 18px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px)}
+.dock button.on{background:#e9c46a;color:#13220f}
+.map{position:relative;height:640px;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 45% 40%,#1d4a2c,#07170e 65%);border:1px solid #ffffff22;margin-top:50px}
+.map:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 45% 40%,transparent 0 90px,#ffffff10 91px 92px)}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-50%);background:none;border:0;color:#fff;cursor:pointer;text-align:center}
+.pin i{display:block;width:18px;height:18px;margin:auto;border-radius:50%;background:#e9c46a;box-shadow:0 0 0 0 #e9c46a88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 22px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.pin span{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 10px #000}
+.pin.active i{background:#fff;transform:scale(1.35)}
+.map-card{position:absolute;z-index:3;left:24px;bottom:24px;max-width:380px;background:#06110bdd;border:1px solid #ffffff2a;border-radius:24px;padding:24px;backdrop-filter:blur(12px)}
+.map-card h3{font-family:Fraunces,serif;font-weight:400;font-size:36px;margin:6px 0}.map-card p{color:#d8cfb2;line-height:1.6}
+#lightbox{position:fixed;inset:0;z-index:90;background:#020805ee;display:none;place-items:center;padding:4vw}
+#lightbox.open{display:grid}#lightbox img{max-width:94vw;max-height:84vh;border-radius:24px}
+#lightbox figcaption{color:#e9c46a;text-align:center;margin-top:16px;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.city,.card{transform-style:preserve-3d;will-change:transform}
+.count{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.count div{background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:18px 22px;min-width:104px;text-align:center}
+.count b{font-family:Fraunces,serif;font-size:44px;font-weight:300;color:#e9c46a;display:block}.count span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#c9bfa3}
+img.zoomable{cursor:zoom-in}
 </style></head><body>
 <div id="loader"><div><b>Ọ̀ṣun</b><span>State of the Living Spring</span></div></div>
-<div class="progress" id="progress"></div>
+<div class="progress" id="progress"></div><canvas id="fireflies"></canvas><div id="glow"></div><div class="dock"><button id="soundBtn">♪ River sound</button><button id="shareBtn">Share Osun</button></div><figure id="lightbox"><div><img alt=""><figcaption></figcaption></div></figure>
 <nav><b>Ọ̀ṣun</b><span>Osun State · Nigeria · For everyone</span></nav>
 
 <header class="hero"><img id="heroImg" src="real/grove-sunset.jpg" alt="Osun River at sunset in the Sacred Grove, Osogbo">
@@ -131,6 +153,25 @@ footer{padding:44px 4vw;display:flex;justify-content:space-between;gap:30px;flex
 <article class="chapter"><img class="parallax" src="real/falls.jpg" alt="Olumirin Waterfalls entrance, Erin-Ijesha">
 <div><span class="num">04 — Erin-Ijesha</span><h3>Follow the<br>falling water.</h3><p>Through the tourist garden gate, up seven levels, until the whole valley opens below you.</p></div></article>
 
+
+<section id="explore"><div class="eyebrow reveal">Interactive · Tap the map</div>
+<h2 class="reveal">Explore <em>Osun.</em></h2>
+<p class="lead reveal">Tap a glowing town. Every pin is a door.</p>
+<div class="map reveal" id="map">
+<button class="pin active" style="left:46%;top:38%" data-name="Osogbo" data-text="Capital city. Sacred Grove, Osun River, Nike Art, Fountain University and UNIOSUN."><i></i><span>Osogbo</span></button>
+<button class="pin" style="left:58%;top:62%" data-name="Ile-Ife" data-text="Cradle of Yoruba civilisation. Opa Oranmiyan, Oduduwa and Great Ife — OAU."><i></i><span>Ile-Ife</span></button>
+<button class="pin" style="left:34%;top:52%" data-name="Ede" data-text="Owode market colour, Redeemer's University and Erinle River energy."><i></i><span>Ede</span></button>
+<button class="pin" style="left:74%;top:48%" data-name="Ilesa" data-text="Ijesaland hills, ancient Erinmo rock and the road to Olumirin Falls."><i></i><span>Ilesa</span></button>
+<button class="pin" style="left:82%;top:66%" data-name="Erin-Ijesha" data-text="Seven tiers of Olumirin Waterfalls falling through green hills."><i></i><span>Erin-Ijesha</span></button>
+<button class="pin" style="left:22%;top:72%" data-name="Iwo" data-text="Town of scholars — Bowen University and deep Yoruba heritage."><i></i><span>Iwo</span></button>
+<button class="pin" style="left:52%;top:18%" data-name="Ikirun" data-text="Gateway town of the north — trade, farms and Osun hospitality."><i></i><span>Ikirun</span></button>
+<button class="pin" style="left:16%;top:44%" data-name="Ejigbo" data-text="New university energy at Westland, rich farmland all around."><i></i><span>Ejigbo</span></button>
+<div class="map-card"><span class="eyebrow">Now exploring</span><h3 id="mapName">Osogbo</h3><p id="mapText">Capital city. Sacred Grove, Osun River, Nike Art, Fountain University and UNIOSUN.</p></div>
+</div>
+<div style="margin-top:80px"><div class="eyebrow reveal">Osun-Osogbo Festival · Every August</div>
+<h2 class="reveal">The river<br><em>calls in…</em></h2>
+<div class="count reveal"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Minutes</span></div><div><b id="cs">–</b><span>Seconds</span></div></div>
+</div></section>
 <div class="final"><img class="parallax" src="real/grove-sunset.jpg" alt="Osun River sunset">
 <div><div class="eyebrow reveal">For all users · For everyone</div>
 <h2 class="reveal">Osun is<br><em>calling you home.</em></h2>
@@ -167,4 +208,46 @@ if(!reduced && window.gsap){
  });
  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>document.getElementById('progress').style.width=(s.progress*100)+'%'});
 }else{document.querySelectorAll('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+
+// ACTION LAYER
+const cv=document.getElementById('fireflies'),cx=cv.getContext('2d');let W,H,flies=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+for(let i=0;i<70;i++)flies.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,s:Math.random()*.5+.15,p:Math.random()*6.28});
+(function loop(t){cx.clearRect(0,0,W,H);flies.forEach(f=>{f.y-=f.s;f.x+=Math.sin(t/900+f.p)*.35;if(f.y<-10){f.y=H+10;f.x=Math.random()*W}
+ const a=.35+.65*Math.abs(Math.sin(t/700+f.p));cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fillStyle=`rgba(233,196,106,${a})`;cx.shadowBlur=14;cx.shadowColor='#e9c46a';cx.fill()});requestAnimationFrame(loop)})(0);
+addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+document.querySelectorAll('.pin').forEach(pin=>pin.onclick=()=>{
+ document.querySelectorAll('.pin').forEach(p=>p.classList.remove('active'));pin.classList.add('active');
+ const n=document.getElementById('mapName'),t=document.getElementById('mapText');
+ if(window.gsap){gsap.fromTo('.map-card',{y:16,opacity:.4},{y:0,opacity:1,duration:.55,ease:'power3.out'})}
+ n.textContent=pin.dataset.name;t.textContent=pin.dataset.text;
+});
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('.chapter img,.city img,.card img').forEach(img=>{img.classList.add('zoomable');img.onclick=()=>{lb.querySelector('img').src=img.src;lb.querySelector('figcaption').textContent=img.alt;lb.classList.add('open')}});
+lb.onclick=()=>lb.classList.remove('open');
+document.querySelectorAll('.city,.card').forEach(card=>{
+ card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) scale(1.02)`});
+ card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+function tick(){const now=new Date();let target=new Date(now.getFullYear(),7,14);if(target<now)target=new Date(now.getFullYear()+1,7,14);
+ let d=target-now;const set=(id,v)=>document.getElementById(id).textContent=String(v).padStart(2,'0');
+ set('cd',Math.floor(d/864e5));set('ch',Math.floor(d/36e5)%24);set('cm',Math.floor(d/6e4)%60);set('cs',Math.floor(d/1e3)%60)}
+tick();setInterval(tick,1000);
+let audio=null;
+document.getElementById('soundBtn').onclick=function(){
+ if(audio){audio.close();audio=null;this.classList.remove('on');this.textContent='♪ River sound';return}
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ const len=audio.sampleRate*3,buf=audio.createBuffer(1,len,audio.sampleRate),data=buf.getChannelData(0);let last=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.035*w)/1.035;data[i]=last*3.2}
+ const src=audio.createBufferSource();src.buffer=buf;src.loop=true;
+ const f=audio.createBiquadFilter();f.type='lowpass';f.frequency.value=720;
+ const g=audio.createGain();g.gain.value=.16;src.connect(f).connect(g).connect(audio.destination);src.start();
+ const lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=.14;lg.gain.value=.05;lfo.connect(lg).connect(g.gain);lfo.start();
+ this.classList.add('on');this.textContent='♪ River on';
+};
+document.getElementById('shareBtn').onclick=async()=>{
+ const data={title:'Ọ̀ṣun — Where the River Remembers',text:'A cinematic showcase of Osun State, Nigeria.',url:location.href};
+ if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);document.getElementById('shareBtn').textContent='Link copied ✓'}
+};
 </script></body></html>

@@ -46,91 +46,26 @@ footer{padding:42px 4vw;display:flex;justify-content:space-between;flex-wrap:wra
 .reveal{opacity:0;transform:translateY(44px)}
 @media(max-width:800px){h1{font-size:23vw}.hero-copy{left:5vw;right:5vw}.gallery,.stats{grid-template-columns:1fr}.row{grid-template-columns:1fr}figure{min-height:440px}nav span{display:none}section{padding:90px 5vw}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
-</style></head><body>
-<nav><b>Ọ̀ṣun</b><span>Osun State · Nigeria</span></nav>
 
-<header class="hero"><img id="heroImg" src="real/grove-01.jpg" alt="Aerial Osun River through the Sacred Grove forest, Osogbo">
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:54px}
+.card{position:relative;border-radius:24px;overflow:hidden;min-height:420px;display:block;color:#fff;text-decoration:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
+.card div{position:absolute;z-index:2;left:30px;right:30px;bottom:28px}
+.card span{color:#e9c46a;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.card h3{font-family:'Noto Serif',serif;font-weight:400;font-size:clamp(40px,5vw,64px);margin:10px 0}
+.card p{color:#e8e8e8;line-height:1.6}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:340px}}
+</style></head><body><nav><b>Ọ̀ṣun</b><span>Osun State · Nigeria</span></nav><header class="hero"><img id="heroImg" src="real/grove-01.jpg" alt="Aerial Osun River through the Sacred Grove forest, Osogbo">
 <div class="hero-copy"><div class="eyebrow reveal">Osun State · Nigeria</div>
 <h1 class="reveal">Ọ̀ṢUN</h1>
 <p class="reveal">State of the Living Spring.</p>
 <div class="towns reveal"><span>Scroll ↓</span></div>
-</div></header>
-
-<section id="osogbo"><div class="eyebrow reveal">01 · Òṣogbo — the capital</div>
-<h2 class="reveal">Òṣogbo,<br><em>place by place.</em></h2>
-<p class="lead reveal">Sacred grove, festival, palace, art, parks, stadium, markets and universities — every key place in the capital.</p>
-<div class="gallery">
-<figure class="wide reveal"><img src="real/grove-01.jpg" alt="Osun River aerial"><figcaption><span>Sacred Grove · UNESCO</span><h3>Ọ̀ṣun River</h3><p>75 hectares of sacred forest.</p></figcaption></figure>
-<figure class="reveal"><img src="real/festival-01.jpg" alt="Osun-Osogbo Festival"><figcaption><span>Every August</span><h3>Ọ̀ṣun-Òṣogbo Festival</h3><p>The city walks to the river.</p></figcaption></figure>
-<figure class="reveal"><img src="real/festival-agogo.jpg" alt="Festival hairstyle"><figcaption><span>Festival</span><h3>Àgògò beauty</h3><p>Faces of the celebration.</p></figcaption></figure>
-<figure class="reveal"><img src="real/grove-entrance.jpg" alt="Grove entrance"><figcaption><span>Sacred Grove</span><h3>The entrance</h3><p>Sculpture guards the forest.</p></figcaption></figure>
-<figure class="reveal"><img src="real/osogbo-palace.jpg" alt="First palace Osogbo"><figcaption><span>History</span><h3>First palace</h3><p>Where the king first settled by the river.</p></figcaption></figure>
-<figure class="wide reveal"><img src="real/grove-sunset.jpg" alt="Osun River sunset"><figcaption><span>Golden hour</span><h3>Sunset on sacred water</h3><p>The grove at rest.</p></figcaption></figure>
-<figure class="reveal"><img src="real/mbari.jpg" alt="Mbari Mbayo"><figcaption><span>Art</span><h3>Mbari Mbayo</h3><p>Susanne Wenger's art movement home.</p></figcaption></figure>
-<figure class="reveal"><img src="real/freedom-park.jpg" alt="Freedom Park Osogbo"><figcaption><span>City park</span><h3>Nelson Mandela Freedom Park</h3><p>Green heart of the capital.</p></figcaption></figure>
-<figure class="reveal"><img src="real/osogbo-stadium.jpg" alt="Osogbo Stadium"><figcaption><span>Sport</span><h3>Òṣogbo Stadium</h3><p>Home of Osun United.</p></figcaption></figure>
-<figure class="reveal"><img src="real/osogbo-entrance.jpg" alt="Osogbo entrance"><figcaption><span>Welcome</span><h3>Entering Òṣogbo</h3><p>The capital receives you.</p></figcaption></figure>
-<figure class="reveal"><img src="real/fountain.jpg" alt="Fountain University"><figcaption><span>University</span><h3>Fountain University</h3><p>Learning in the capital.</p></figcaption></figure>
-<figure class="reveal"><img src="real/eid-ground.jpg" alt="Osogbo Eid ground"><figcaption><span>Faith</span><h3>Eid praying ground</h3><p>Community gathers here.</p></figcaption></figure>
-<figure class="wide reveal"><img src="real/osogbo-city.jpg" alt="Osogbo city"><figcaption><span>The capital</span><h3>Òṣogbo itself</h3><p>City of the Living Spring.</p></figcaption></figure>
-</div>
-<div class="list">
-<div class="row reveal"><span>Palace</span><b>Àtáọ̀ja Palace</b><p>Seat of the Àtáọ̀ja of Òṣogbo.</p></div>
-<div class="row reveal"><span>Art</span><b>Nike Art Gallery</b><p>Nike Davies-Okundaye's Òṣogbo gallery.</p></div>
-<div class="row reveal"><span>Art</span><b>Susanne Wenger House</b><p>Home of the Austrian-Yorùbá artist.</p></div>
-<div class="row reveal"><span>Market</span><b>Ọjà Ọba</b><p>The king's market, city heartbeat.</p></div>
-<div class="row reveal"><span>University</span><b>UNIOSUN</b><p>Osun State University, main campus.</p></div>
-<div class="row reveal"><span>Landmark</span><b>Freedom Park · Stadium · Grove</b><p>Green, sport and sacred — one city.</p></div>
-</div></section>
-
-<section><div class="eyebrow reveal">02 · Ilé-Ifẹ̀ — the source</div>
-<h2 class="reveal">Where Yorùbá<br><em>history begins.</em></h2>
-<p class="lead reveal">Òpá Òrànmíyàn, Odùduwà, ancient bronze and terracotta — and Great Ife, Obafemi Awolowo University.</p>
-<div class="gallery">
-<figure class="wide reveal"><img src="real/opa.jpg" alt="Oranmiyan Temple, Ile-Ife"><figcaption><span>Ilé-Ifẹ̀</span><h3>Òrànmíyàn Temple</h3><p>Stones that still speak.</p></figcaption></figure>
-<figure class="reveal"><img src="real/oduduwa.jpg" alt="Statue of Oduduwa"><figcaption><span>Ilé-Ifẹ̀</span><h3>Odùduwà</h3><p>The progenitor, watching over the source.</p></figcaption></figure>
-<figure class="reveal"><img src="real/oau.jpg" alt="Obafemi Awolowo University"><figcaption><span>Great Ife</span><h3>Obafemi Awolowo University</h3><p>Hills, art and generations of minds.</p></figcaption></figure>
-</div></section>
-
-<section><div class="eyebrow reveal">03 · The towns</div>
-<h2 class="reveal">Every town,<br><em>its heartbeat.</em></h2>
-<div class="gallery">
-<figure class="reveal"><img src="real/ede-market.jpg" alt="Owode-Ede market"><figcaption><span>Ẹ̀dẹ</span><h3>Market morning</h3><p>Owode-Ẹ̀dẹ in full colour.</p></figcaption></figure>
-<figure class="reveal"><img src="real/falls2.jpg" alt="Olumirin Waterfalls"><figcaption><span>Erin-Ìjẹ̀ṣà</span><h3>Olúmírín Falls</h3><p>Seven tiers of falling water.</p></figcaption></figure>
-<figure class="reveal"><img src="real/erinmo-rock.jpg" alt="Ancient rock Erinmo"><figcaption><span>Ìjẹ̀ṣàland</span><h3>Ancient Erinmo rock</h3><p>Stone, hill and horizon.</p></figcaption></figure>
-<figure class="reveal"><img src="real/redeemers-ede.jpg" alt="Redeemer's University Ede"><figcaption><span>Ẹ̀dẹ</span><h3>Redeemer's University</h3><p>A campus city growing on Ẹ̀dẹ soil.</p></figcaption></figure>
-</div></section>
-
-<section><div class="eyebrow reveal">04 · Universities & rivers</div>
-<h2 class="reveal">Minds of<br><em>the spring.</em></h2>
-<div class="list">
-<div class="row reveal"><span>Òṣogbo</span><b>Osun State University</b><p>UNIOSUN — campuses across the state.</p></div>
-<div class="row reveal"><span>Ìwó</span><b>Bowen University</b><p>Historic Ìwó, town of scholars.</p></div>
-<div class="row reveal"><span>Ìlẹ̀ṣà</span><b>University of Ilesa</b><p>Ìjẹ̀ṣàland's own university.</p></div>
-<div class="row reveal"><span>Ẹ̀jìgbò</span><b>Westland University</b><p>New energy in Ẹ̀jìgbò.</p></div>
-<div class="row reveal"><span>Rivers</span><b>Ọ̀ṣun · Erinlẹ̀ · Ọ̀wàlá</b><p>Water names this state and carries its prayers.</p></div>
-</div>
-<div class="stats">
-<div class="reveal"><b>30</b><span>Local governments</span></div>
-<div class="reveal"><b>7</b><span>Waterfall tiers</span></div>
-<div class="reveal"><b>75ha</b><span>Sacred forest</span></div>
-<div class="reveal"><b>1</b><span>UNESCO heritage</span></div>
-</div></section>
-
-<div class="final"><img id="finalImg" src="real/grove-sunset.jpg" alt="Osun River sunset">
-<div><div class="eyebrow reveal">For everyone</div><h2 class="reveal">Ọ̀ṣun is<br><em>calling.</em></h2>
-<p class="lead reveal" style="margin:auto">Share it. Visit it. Protect it.</p></div></div>
-
-<footer><span>Ọ̀ṣun — a showcase by Chevy, Òṣogbo.<br>Typography: Noto Serif — full Yorùbá diacritics ẹ ọ ṣ.</span>
-<span>Real photography via Wikimedia Commons contributors.</span></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script>
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);
- gsap.fromTo('#heroImg',{yPercent:-6,scale:1.08},{yPercent:5,scale:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.fromTo('#finalImg',{yPercent:-6},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
-}else{document.querySelectorAll('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
-</script></body></html>
+</div></header><section><div class="eyebrow reveal">Choose a city</div><h2 class="reveal">Explore<br><em>city by city.</em></h2>
+<div class="cards">
+<a class="card reveal" href="osogbo.html"><img src="real/festival-01.jpg" alt="Osogbo festival"><div><span>01 · Capital</span><h3>Òṣogbo →</h3><p>Sacred Grove, festival, every key place.</p></div></a>
+<a class="card reveal" href="ile-ife.html"><img src="real/opa.jpg" alt="Ile-Ife"><div><span>02 · The source</span><h3>Ilé-Ifẹ̀ →</h3><p>Òrànmíyàn, Odùduwà, Great Ife.</p></div></a>
+<a class="card reveal" href="towns.html"><img src="real/falls2.jpg" alt="Olumirin falls"><div><span>03 · Towns</span><h3>Ẹ̀dẹ · Ìlẹ̀ṣà →</h3><p>Markets, falls, hills, Erin-Ìjẹ̀ṣà.</p></div></a>
+<a class="card reveal" href="universities.html"><img src="real/oau.jpg" alt="Universities"><div><span>04 · Minds & rivers</span><h3>Universities →</h3><p>UNIOSUN, Bowen, Ilesa, Westland.</p></div></a>
+</div></section><footer><span>Ọ̀ṣun — a showcase by Chevy, Òṣogbo.</span><span>Real photography via Wikimedia Commons.</span></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script>const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.fromTo("#heroImg",{yPercent:-6,scale:1.08},{yPercent:5,scale:1,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}))}else{document.querySelectorAll(".reveal").forEach(e=>{e.style.opacity=1;e.style.transform="none"})}</script></body></html>

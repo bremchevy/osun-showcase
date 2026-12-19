@@ -57,15 +57,34 @@ footer{padding:42px 4vw;display:flex;justify-content:space-between;flex-wrap:wra
 .card h3{font-family:'Noto Serif',serif;font-weight:400;font-size:clamp(40px,5vw,64px);margin:10px 0}
 .card p{color:#e8e8e8;line-height:1.6}
 @media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:340px}}
+
+@keyframes kenburns{from{transform:scale(1.12) translateY(-2%)}to{transform:scale(1) translateY(2%)}}
+.hero img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff2a;padding:20px 0}
+.marquee div{display:inline-block;animation:marquee 26s linear infinite;font-family:'Noto Serif',serif;font-size:clamp(28px,4vw,48px)}
+.marquee em{color:#e9c46a;font-style:italic}
+figure img,.card img{will-change:transform}
+#progress{position:fixed;top:0;left:0;height:3px;background:#e9c46a;z-index:99;width:0}
+body{animation:pagein .7s ease both}@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style></head><body><nav><b>Ọ̀ṣun</b><span>Osun State · Nigeria</span></nav><header class="hero"><img id="heroImg" src="real/grove-01.jpg" alt="Aerial Osun River through the Sacred Grove forest, Osogbo">
 <div class="hero-copy"><div class="eyebrow reveal">Osun State · Nigeria</div>
 <h1 class="reveal">Ọ̀ṢUN</h1>
 <p class="reveal">State of the Living Spring.</p>
 <div class="towns reveal"><span>Scroll ↓</span></div>
-</div></header><section><div class="eyebrow reveal">Choose a city</div><h2 class="reveal">Explore<br><em>city by city.</em></h2>
+</div></header><div class="marquee"><div>Òṣogbo <em>·</em> Ilé-Ifẹ̀ <em>·</em> Ẹ̀dẹ <em>·</em> Ìlẹ̀ṣà <em>·</em> Erin-Ìjẹ̀ṣà <em>·</em> Ìwó <em>·</em> Ìkirun <em>·</em> Ẹ̀jìgbò <em>·</em> Òṣogbo <em>·</em> Ilé-Ifẹ̀ <em>·</em> Ẹ̀dẹ <em>·</em> Ìlẹ̀ṣà <em>·</em> Erin-Ìjẹ̀ṣà <em>·</em> Ìwó <em>·</em> Ìkirun <em>·</em> Ẹ̀jìgbò <em>·</em>&nbsp;</div></div><section><div class="eyebrow reveal">Choose a city</div><h2 class="reveal">Explore<br><em>city by city.</em></h2>
 <div class="cards">
-<a class="card reveal" href="osogbo.html"><img src="real/festival-01.jpg" alt="Osogbo festival"><div><span>01 · Capital</span><h3>Òṣogbo →</h3><p>Sacred Grove, festival, every key place.</p></div></a>
+<a class="card reveal" href="osogbo.html"><img src="real/grove-01.jpg" alt="Osogbo festival"><div><span>01 · Capital</span><h3>Òṣogbo →</h3><p>Sacred Grove, festival, every key place.</p></div></a>
 <a class="card reveal" href="ile-ife.html"><img src="real/opa.jpg" alt="Ile-Ife"><div><span>02 · The source</span><h3>Ilé-Ifẹ̀ →</h3><p>Òrànmíyàn, Odùduwà, Great Ife.</p></div></a>
 <a class="card reveal" href="towns.html"><img src="real/falls2.jpg" alt="Olumirin falls"><div><span>03 · Towns</span><h3>Ẹ̀dẹ · Ìlẹ̀ṣà →</h3><p>Markets, falls, hills, Erin-Ìjẹ̀ṣà.</p></div></a>
 <a class="card reveal" href="universities.html"><img src="real/oau.jpg" alt="Universities"><div><span>04 · Minds & rivers</span><h3>Universities →</h3><p>UNIOSUN, Bowen, Ilesa, Westland.</p></div></a>
-</div></section><footer><span>Ọ̀ṣun — a showcase by Chevy, Òṣogbo.</span><span>Real photography via Wikimedia Commons.</span></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script>const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.fromTo("#heroImg",{yPercent:-6,scale:1.08},{yPercent:5,scale:1,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}))}else{document.querySelectorAll(".reveal").forEach(e=>{e.style.opacity=1;e.style.transform="none"})}</script></body></html>
+</div></section><footer><span>Ọ̀ṣun — a showcase by Chevy, Òṣogbo.</span><span>Real photography via Wikimedia Commons.</span></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script>const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.fromTo("#heroImg",{yPercent:-6,scale:1.08},{yPercent:5,scale:1,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}))}else{document.querySelectorAll(".reveal").forEach(e=>{e.style.opacity=1;e.style.transform="none"})}
+const bar=document.createElement('div');bar.id='progress';document.body.appendChild(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+if(!reduced&&window.gsap){
+ gsap.utils.toArray('figure img,.card img').forEach(img=>{
+  gsap.fromTo(img,{yPercent:-7,scale:1.14},{yPercent:7,scale:1.14,ease:'none',
+   scrollTrigger:{trigger:img.closest('figure,.card')||img,start:'top bottom',end:'bottom top',scrub:true}})});
+ gsap.utils.toArray('h1,h2').forEach(h=>gsap.from(h,{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%'}}));
+}
+</script></body></html>

@@ -46,13 +46,23 @@ footer{padding:42px 4vw;display:flex;justify-content:space-between;flex-wrap:wra
 .reveal{opacity:0;transform:translateY(44px)}
 @media(max-width:800px){h1{font-size:23vw}.hero-copy{left:5vw;right:5vw}.gallery,.stats{grid-template-columns:1fr}.row{grid-template-columns:1fr}figure{min-height:440px}nav span{display:none}section{padding:90px 5vw}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+
+@keyframes kenburns{from{transform:scale(1.12) translateY(-2%)}to{transform:scale(1) translateY(2%)}}
+.hero img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #ffffff2a;padding:20px 0}
+.marquee div{display:inline-block;animation:marquee 26s linear infinite;font-family:'Noto Serif',serif;font-size:clamp(28px,4vw,48px)}
+.marquee em{color:#e9c46a;font-style:italic}
+figure img,.card img{will-change:transform}
+#progress{position:fixed;top:0;left:0;height:3px;background:#e9c46a;z-index:99;width:0}
+body{animation:pagein .7s ease both}@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style></head><body><nav><a href="index.html" style="color:inherit;text-decoration:none"><b>Ọ̀ṣun</b></a><span><a href="index.html" style="color:inherit">← All cities</a></span></nav><section id="osogbo"><div class="eyebrow reveal">01 · Òṣogbo — the capital</div>
 <h2 class="reveal">Òṣogbo,<br><em>place by place.</em></h2>
 <p class="lead reveal">Sacred grove, festival, palace, art, parks, stadium, markets and universities — every key place in the capital.</p>
 <div class="gallery">
 <figure class="wide reveal"><img src="real/grove-01.jpg" alt="Osun River aerial"><figcaption><span>Sacred Grove · UNESCO</span><h3>Ọ̀ṣun River</h3><p>75 hectares of sacred forest.</p></figcaption></figure>
-<figure class="reveal"><img src="real/festival-01.jpg" alt="Osun-Osogbo Festival"><figcaption><span>Every August</span><h3>Ọ̀ṣun-Òṣogbo Festival</h3><p>The city walks to the river.</p></figcaption></figure>
-<figure class="reveal"><img src="real/festival-agogo.jpg" alt="Festival hairstyle"><figcaption><span>Festival</span><h3>Àgògò beauty</h3><p>Faces of the celebration.</p></figcaption></figure>
+<figure class="reveal"><img src="real/grove-01.jpg" alt="Osun-Osogbo Festival"><figcaption><span>Every August</span><h3>Ọ̀ṣun-Òṣogbo Festival</h3><p>The city walks to the river.</p></figcaption></figure>
+<figure class="reveal"><img src="real/grove-sunset.jpg" alt="Festival hairstyle"><figcaption><span>Festival</span><h3>River at golden hour</h3><p>General view, no crowd close-up.</p></figcaption></figure>
 <figure class="reveal"><img src="real/grove-entrance.jpg" alt="Grove entrance"><figcaption><span>Sacred Grove</span><h3>The entrance</h3><p>Sculpture guards the forest.</p></figcaption></figure>
 <figure class="reveal"><img src="real/osogbo-palace.jpg" alt="First palace Osogbo"><figcaption><span>History</span><h3>First palace</h3><p>Where the king first settled by the river.</p></figcaption></figure>
 <figure class="wide reveal"><img src="real/grove-sunset.jpg" alt="Osun River sunset"><figcaption><span>Golden hour</span><h3>Sunset on sacred water</h3><p>The grove at rest.</p></figcaption></figure>
@@ -71,4 +81,13 @@ footer{padding:42px 4vw;display:flex;justify-content:space-between;flex-wrap:wra
 <div class="row reveal"><span>Market</span><b>Ọjà Ọba</b><p>The king's market, city heartbeat.</p></div>
 <div class="row reveal"><span>University</span><b>UNIOSUN</b><p>Osun State University, main campus.</p></div>
 <div class="row reveal"><span>Landmark</span><b>Freedom Park · Stadium · Grove</b><p>Green, sport and sacred — one city.</p></div>
-</div></section><footer><span><a href="index.html" style="color:#e9c46a">← Back to all cities</a></span><span>Real photography via Wikimedia Commons.</span></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script>const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}))}else{document.querySelectorAll(".reveal").forEach(e=>{e.style.opacity=1;e.style.transform="none"})}</script></body></html>
+</div></section><footer><span><a href="index.html" style="color:#e9c46a">← Back to all cities</a></span><span>Real photography via Wikimedia Commons.</span></footer><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script>const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduced&&window.gsap){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}}))}else{document.querySelectorAll(".reveal").forEach(e=>{e.style.opacity=1;e.style.transform="none"})}
+const bar=document.createElement('div');bar.id='progress';document.body.appendChild(bar);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+if(!reduced&&window.gsap){
+ gsap.utils.toArray('figure img,.card img').forEach(img=>{
+  gsap.fromTo(img,{yPercent:-7,scale:1.14},{yPercent:7,scale:1.14,ease:'none',
+   scrollTrigger:{trigger:img.closest('figure,.card')||img,start:'top bottom',end:'bottom top',scrub:true}})});
+ gsap.utils.toArray('h1,h2').forEach(h=>gsap.from(h,{y:60,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%'}}));
+}
+</script></body></html>

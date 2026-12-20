@@ -74,6 +74,20 @@ figure.show:before,.card.show:before{content:"Tap to hide"}
 .viewer-body p{color:#d6d6d6;line-height:1.75;font-size:17px}
 .viewer-close{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:#00000088;color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:800px){.viewer-card{width:92vw}}
+
+body{background:#12081f!important}
+.hero{perspective:1200px}
+.hero img{transform:scale(1.14);transition:transform .3s ease-out}
+h1,h2{text-shadow:3px 3px 0 #7c2d5e,6px 6px 0 #4a1a3e,10px 14px 34px rgba(0,0,0,.75)}
+.stop{perspective:1100px}
+.stop img{transform:rotateY(-7deg) rotateX(3deg);box-shadow:34px 40px 70px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stop:nth-child(even) img{transform:rotateY(7deg) rotateX(3deg)}
+.stop:hover img{transform:rotateY(0) rotateX(0) scale(1.03)}
+.map{transform:perspective(1300px) rotateX(7deg);box-shadow:0 60px 110px rgba(0,0,0,.65)}
+.eyebrow{color:#ffb86b!important}
+.river{background:linear-gradient(#ff8a5c,#e9c46a,#2dd4bf)!important}
+figure,.card{transform:perspective(1000px) rotateX(4deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 34px 64px rgba(0,0,0,.55)}
+figure:hover,.card:hover{transform:perspective(1000px) rotateX(0) translateY(-8px) scale(1.02)}
 </style></head><body><nav><a href="index.html" style="color:inherit;text-decoration:none"><b>Ọ̀ṣun</b></a><span><a href="index.html" style="color:inherit">← All cities</a></span></nav><section id="osogbo"><div class="eyebrow reveal">01 · Òṣogbo — the capital</div>
 <h2 class="reveal">Òṣogbo,<br><em>place by place.</em></h2>
 <p class="lead reveal">Sacred grove, festival, palace, art, parks, stadium, markets and universities — every key place in the capital.</p>
@@ -128,4 +142,19 @@ document.querySelectorAll('figure,.card').forEach(el=>{
   viewer.classList.add('open');document.body.style.overflow='hidden';
  });
 });
+</script>
+<script>
+document.querySelectorAll('.hero,.stop,figure,.card,.map').forEach(el=>{
+ el.addEventListener('mousemove',e=>{
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(1100px) rotateY(${x*9}deg) rotateX(${y*-8}deg)`;
+ });
+ el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+addEventListener('scroll',()=>{
+ const y=scrollY;
+ document.querySelectorAll('.stop img').forEach((img,i)=>{
+  img.style.translate=`0 ${Math.sin(y/500+i)*10}px`;
+ });
+},{passive:true});
 </script></body></html>

@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Ọ̀ṢUN — Surreal 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#12081f;color:#fff;font-family:Caveat,cursive}
+#ui{position:fixed;left:32px;bottom:28px;z-index:2;pointer-events:none}
+h1{font-size:clamp(72px,11vw,170px);line-height:.85;margin:0;text-shadow:4px 4px 0 #7c2d5e,10px 14px 36px #000}
+p{font-size:30px;margin:6px 0;color:#ffd9a0}
+#hint{position:fixed;right:28px;bottom:28px;font-size:24px;color:#fff;opacity:.85;z-index:2}
+canvas{display:block}</style></head><body>
+<div id=ui><h1>Ọ̀ṢUN</h1><p>Follow the river. Every city, one dream.</p></div>
+<div id=hint>drag to orbit · scroll to fly</div>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./"}}</script>
+<script type=module>
+import * as THREE from 'three';
+import {OrbitControls} from './OrbitControls.js';
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x12081f);
+scene.fog=new THREE.Fog(0x2a1238,18,55);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
+camera.position.set(0,9,17);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=.55;
+controls.maxPolarAngle=1.45;controls.minDistance=7;controls.maxDistance=30;
+scene.add(new THREE.HemisphereLight(0xffd9a0,0x1a3a2a,1.15));
+const sun=new THREE.DirectionalLight(0xffb86b,2.4);sun.position.set(8,12,6);scene.add(sun);
+const teal=new THREE.PointLight(0x2dd4bf,55,32);teal.position.set(-7,4,-5);scene.add(teal);
+// Osun-ish island shape (stylised boundary)
+const pts=[[-4.6,2.8],[-3.2,4.2],[-.8,4.8],[1.8,4.4],[4.2,3.4],[5,1.2],[4.3,-1.6],[2.6,-3.8],[.2,-4.7],[-2.4,-4.1],[-4.4,-2.2],[-5.1,.4]];
+const shape=new THREE.Shape();
+pts.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));
+shape.closePath();
+const islandGeo=new THREE.ExtrudeGeometry(shape,{depth:1.5,bevelEnabled:true,bevelThickness:.55,bevelSize:.5,bevelSegments:5});
+const island=new THREE.Mesh(islandGeo,new THREE.MeshStandardMaterial({color:0x1f6f43,roughness:.85}));
+island.rotation.x=-Math.PI/2;island.position.y=-.4;scene.add(island);
+const under=new THREE.Mesh(new THREE.ConeGeometry(4.7,5.2,9),new THREE.MeshStandardMaterial({color:0x4a2b3a,roughness:1,flatShading:true}));
+under.rotation.x=Math.PI;under.position.y=-3.6;scene.add(under);
+// river ribbon
+const riverPts=[new THREE.Vector3(-4.4,1.05,2.7),new THREE.Vector3(-2.4,1.08,1.2),new THREE.Vector3(-.4,1.1,.1),new THREE.Vector3(1.5,1.08,-1),new THREE.Vector3(3.4,1.05,-2.5),new THREE.Vector3(4.9,.7,-4.4)];
+const river=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(riverPts),90,.16,10),new THREE.MeshStandardMaterial({color:0x2dd4bf,emissive:0x0f766e,emissiveIntensity:.7,roughness:.2}));
+scene.add(river);
+// waterfall off edge
+const fall=new THREE.Mesh(new THREE.CylinderGeometry(.17,.32,5.6,12,1,true),new THREE.MeshStandardMaterial({color:0x67e8f9,transparent:true,opacity:.62,side:THREE.DoubleSide}));
+fall.position.set(4.95,-2,-4.45);scene.add(fall);
+// trees
+const trunkG=new THREE.CylinderGeometry(.06,.09,.7,6),leafG=new THREE.ConeGeometry(.42,1.25,8);
+const trunkM=new THREE.MeshStandardMaterial({color:0x5b3a24}),leafM=new THREE.MeshStandardMaterial({color:0x16a34a,roughness:.9});
+for(let i=0;i<150;i++){
+ const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*4.25;
+ const x=Math.cos(a)*r,z=Math.sin(a)*r*.82;
+ const t=new THREE.Mesh(trunkG,trunkM);t.position.set(x,1.25,z);
+ const l=new THREE.Mesh(leafG,leafM);l.position.set(x,2.05,z);l.scale.setScalar(.75+Math.random()*.9);
+ scene.add(t,l);
+}
+// towns as glowing orbs + rings
+const towns=[['Òṣogbo',-.2,-.2,0xffb86b],['Ilé-Ifẹ̀',-.1,1.9,0xff8a5c],['Ẹ̀dẹ',-1.5,-.5,0x2dd4bf],['Ìlẹ̀ṣà',1.6,.7,0xe9c46a],['Erin-Ìjẹ̀ṣà',2.7,1.25,0x67e8f9],['Ìwó',-3.2,.8,0xf0abfc],['Ìkirun',.9,-1.9,0xa7f3d0],['Ẹ̀jìgbò',-2.5,-1.8,0xfda4af]];
+const orbs=[];
+towns.forEach(([name,x,z,c])=>{
+ const o=new THREE.Mesh(new THREE.SphereGeometry(.24,24,24),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.5}));
+ o.position.set(x,1.75,z);o.userData.name=name;scene.add(o);orbs.push(o);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.025,8,40),new THREE.MeshBasicMaterial({color:c}));
+ ring.rotation.x=Math.PI/2;ring.position.set(x,1.18,z);scene.add(ring);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.6,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.55}));
+ beam.position.set(x,2.6,z);scene.add(beam);
+});
+// floating rocks + moon + stars
+for(let i=0;i<22;i++){
+ const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.22+Math.random()*.55,0),new THREE.MeshStandardMaterial({color:0x5b4364,flatShading:true,roughness:1}));
+ const a=Math.random()*Math.PI*2,r=7.5+Math.random()*6;
+ rock.position.set(Math.cos(a)*r,-2+Math.random()*6,Math.sin(a)*r);
+ rock.userData.s=Math.random()*2;scene.add(rock);orbs.push(rock);
+}
+const moon=new THREE.Mesh(new THREE.SphereGeometry(1.35,32,32),new THREE.MeshStandardMaterial({color:0xffe9b8,emissive:0xffd98a,emissiveIntensity:.85}));
+moon.position.set(-9,6.5,-11);scene.add(moon);
+const starGeo=new THREE.BufferGeometry(),sp=[];
+for(let i=0;i<900;i++)sp.push((Math.random()-.5)*90,(Math.random()-.5)*45,(Math.random()-.5)*90);
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:.07})));
+// clouds
+const cloudM=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.78,roughness:1});
+for(let i=0;i<16;i++){
+ const g=new THREE.Group();
+ for(let j=0;j<4;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(.7+Math.random()*.8,18,18),cloudM);s.position.set(j*.85-1.2,Math.random()*.35,Math.random()*.6);s.scale.y=.55;g.add(s)}
+ const a=Math.random()*Math.PI*2,r=8+Math.random()*7;
+ g.position.set(Math.cos(a)*r,-3.4+Math.random()*2.2,Math.sin(a)*r);
+ scene.add(g);
+}
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();
+function tick(){
+ const t=clock.getElapsedTime();
+ island.position.y=-.4+Math.sin(t*.7)*.14;
+ under.position.y=-3.6+Math.sin(t*.7)*.14;
+ river.material.emissiveIntensity=.55+Math.sin(t*2.2)*.25;
+ fall.scale.y=1+Math.sin(t*3)*.04;
+ orbs.forEach((o,i)=>{o.position.y+=Math.sin(t*1.6+i)*.0018;o.rotation.y+=.008});
+ moon.position.y=6.5+Math.sin(t*.4)*.25;
+ scene.rotation.y+= (mx*.22-scene.rotation.y)*.035;
+ scene.rotation.x+= (my*.1-scene.rotation.x)*.035;
+ controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);
+}
+tick();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
